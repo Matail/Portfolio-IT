@@ -362,6 +362,33 @@ main > *, .footer { position: relative; z-index: 2; }
 .ab-log span { font-size: 13px; color: rgba(255, 255, 255, .55); }
 .ab-log time { font: 12px var(--sans); color: rgba(255, 255, 255, .72); text-align: right; }
 
+/* ---------- courses: grade × field map, then the courses that became projects ---------- */
+.cr-map { --lab: 56px; position: relative; padding: 0 0 0 var(--lab); }
+/* the field with the most courses gets a tinted column behind it */
+.cr-map::before { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: calc((100% - var(--lab)) / 4); border-radius: 10px; background: color-mix(in srgb, var(--ok) 7%, transparent); }
+.cr-rows, .cr-rows ul { list-style: none; }
+.cr-rows > li { position: relative; display: flex; align-items: center; min-height: 116px; border-bottom: 1px dashed var(--line-2); }
+.cr-rows > li:last-child { border-bottom: 1px solid var(--fg-2); }
+.cr-rows > li > b { position: absolute; right: 100%; width: var(--lab); font: 600 24px/1 var(--display); }
+.cr-rows ul { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: 8px 0; padding: 14px 0; } /* dense: every column fills from the top */
+.cr-rows ul li {
+  grid-column: var(--col); margin: 0 10px; padding: 10px 12px; border-radius: 999px; background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line-2); font-size: 14px; font-weight: 500; line-height: 1.35; text-align: center;
+  opacity: 0; transform: translateY(12px); transition: opacity .6s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 70ms + 250ms);
+}
+.cr.in .cr-rows ul li { opacity: 1; transform: none; }
+.cr-rows ul li.ge { box-shadow: none; outline: 1px dashed var(--muted); outline-offset: -1px; }
+.cr-rows ul li.ex { box-shadow: inset 0 0 0 1px var(--ok); color: var(--ok); }
+.cr-axis { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 14px 0 12px; font: 12px var(--sans); color: var(--muted); text-align: center; }
+.cr-axis span:last-child { color: var(--ok); }
+.legend .cr-k { width: 16px; height: 10px; border-radius: 999px; border: 1px solid var(--muted); }
+.legend .cr-k.ge { border-style: dashed; }
+.legend .cr-k.ex { border-color: var(--ok); }
+.cr-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.cr-link { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1.15fr); align-items: center; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); }
+.cr-link .node { height: 100%; transition: background .3s var(--ease); }
+.cr-link:hover .hub { background: color-mix(in srgb, var(--ok) 10%, var(--bg)); }
+
 /* ---------- stack (icon grid + skill constellation) ---------- */
 .stack-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px 0; }
 .st { position: relative; height: 76px; display: grid; place-items: center; opacity: 0; transform: translateY(14px) scale(.9); transition: opacity .5s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 22ms); }
@@ -1093,6 +1120,8 @@ main > *, .footer { position: relative; z-index: 2; }
   .flow { grid-template-columns: 1fr; gap: 0; }
   .wire { width: 2px; height: 28px; margin: 6px auto; background: repeating-linear-gradient(180deg, var(--fg-2) 0 6px, transparent 6px 12px) 0 0 / 2px 12px; animation-name: flowY; }
   .wire::after { right: auto; top: auto; bottom: -2px; left: -4px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid var(--fg-2); border-bottom: 0; }
+  .cr-link { grid-template-columns: 1fr; }
+  .cr-link .node { height: auto; }
   .ab { grid-template-columns: 1fr; }
   .ab-log { padding: 36px 32px; border-radius: 0; box-shadow: none; }
   .cs-split { grid-template-columns: 1fr; gap: 32px; }
@@ -1130,6 +1159,15 @@ main > *, .footer { position: relative; z-index: 2; }
   .ab-log { padding: 30px 22px; }
   .ab-log li { grid-template-columns: 1fr auto; }
   .ab-log li span { display: none; }
+  /* courses: the field columns don't fit, so each grade is a row of wrapping pills */
+  .cr { padding: 20px 18px; }
+  .cr-map { --lab: 44px; }
+  .cr-map::before, .cr-axis { display: none; }
+  .cr-rows > li { min-height: 0; }
+  .cr-rows > li:last-child { border-bottom: 0; }
+  .cr-rows ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cr-rows ul li { margin: 0; padding: 9px 14px; }
+  .cr-links { grid-template-columns: 1fr; }
   .stack-grid { grid-template-columns: repeat(4, 1fr); }
   .cs-track figure { width: 260px; }
   .cs-lessons { grid-template-columns: 1fr; }
