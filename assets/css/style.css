@@ -67,6 +67,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 img { display: block; max-width: 100%; }
 svg { display: block; }
 ::selection { background: var(--fg); color: var(--bg); }
+/* read by screen readers, not drawn */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 section { position: relative; }
 
