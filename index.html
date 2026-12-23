@@ -33,6 +33,7 @@
         <a href="#system" data-section="system">system</a>
         <a href="#experiments" data-section="experiments">experiments</a>
         <a href="#about" data-section="about">about</a>
+        <a href="#courses" data-section="courses">courses</a>
         <a href="#stack" data-section="stack">stack</a>
       </nav>
       <div class="fold fold-menu"><button class="dock-menu" id="dockMenu" type="button" aria-expanded="false" aria-controls="dockSheet">menu <i class="burger" aria-hidden="true"></i></button></div>
@@ -54,7 +55,8 @@
       <li style="--i:0"><a href="#system"><small>01</small><b>System</b><span>에이전트 개발 환경</span></a></li>
       <li style="--i:1"><a href="#experiments"><small>02</small><b>Experiments</b><span>네 가지 실험</span></a></li>
       <li style="--i:2"><a href="#about"><small>03</small><b>About</b><span>이력</span></a></li>
-      <li style="--i:3"><a href="#stack"><small>04</small><b>Stack</b><span>사용 기술</span></a></li>
+      <li style="--i:3"><a href="#courses"><small>04</small><b>Courses</b><span>관련 과목</span></a></li>
+      <li style="--i:4"><a href="#stack"><small>05</small><b>Stack</b><span>사용 기술</span></a></li>
     </ol>
     <div class="sheet-foot"><span>wonchan · AI Engineer</span><nav><a href="https://github.com/Matail" target="_blank" rel="noopener">github ↗</a><a href="https://matail.party" target="_blank" rel="noopener">matail.party ↗</a></nav></div>
   </div>
@@ -260,6 +262,55 @@
             <li style="--i:6"><b>물류 산학 과제</b><span>NGL Korea</span><time>20XX</time></li>
           </ol>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ COURSES ============ -->
+    <section class="sec" id="courses">
+      <header class="sec-head reveal">
+        <h2>Courses</h2>
+      </header>
+
+      <!-- one row per grade; --col puts a course under its field (1 기초 … 4 비전 · 그래픽스) -->
+      <figure class="chart cr reveal reveal-scale" aria-label="AI 진로 관련 과목 7개, 성적과 분야별 배치">
+        <figcaption><span>AI 진로 관련 과목 · 성적 × 분야</span><span class="legend"><span><i class="cr-k"></i>전공</span><span><i class="cr-k ge"></i>교양</span><span><i class="cr-k ex"></i>프로젝트로 이어진 과목</span></span></figcaption>
+        <div class="cr-map">
+          <ul class="cr-rows">
+            <li><b>A+</b>
+              <ul>
+                <li style="--col:1;--i:0">알고리즘설계와분석</li>
+                <li style="--col:4;--i:1">컴퓨터비전</li>
+              </ul>
+            </li>
+            <li><b>A0</b>
+              <ul>
+                <li class="ex" style="--col:2;--i:2">데이터사이언스</li>
+                <li class="ge" style="--col:2;--i:3">AI+X:머신러닝</li>
+              </ul>
+            </li>
+            <li><b>B+</b>
+              <ul>
+                <li style="--col:3;--i:4">딥러닝</li>
+                <li class="ex" style="--col:4;--i:5">시각지능학습</li>
+                <li style="--col:4;--i:6">컴퓨터그래픽스</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="cr-axis" aria-hidden="true"><span>기초</span><span>데이터 · 머신러닝</span><span>딥러닝</span><span>비전 · 그래픽스</span></div>
+        </div>
+      </figure>
+
+      <div class="cr-links">
+        <a class="cr-link reveal" href="projects/logistics.html">
+          <div class="node"><small>course</small><b>데이터사이언스</b><span>NGL Korea 산학 과제</span></div>
+          <i class="wire" aria-hidden="true"></i>
+          <div class="node hub"><small>exp/02</small><b>물류 운송비 예측 ↗</b><span>FAF5 화물 통계 · 예측 모델 4종</span></div>
+        </a>
+        <a class="cr-link reveal" style="--d:90ms" href="projects/vision.html">
+          <div class="node"><small>course</small><b>시각지능학습</b><span>4인 팀 비전 챌린지 두 개</span></div>
+          <i class="wire" aria-hidden="true"></i>
+          <div class="node hub"><small>exp/04</small><b>Vision Intelligence ↗</b><span>CIFAR-100 분류 · Pure LeJEPA</span></div>
+        </a>
       </div>
     </section>
 
